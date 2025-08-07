@@ -1,0 +1,5 @@
+apt-cache search . \
+  | grep -v -E 'nvidia|grub|efi|shim|linux-modules' \
+  | shuf | head -n 1000 \
+  | awk '{print $1}' \
+  | xargs sudo apt install -y --no-install-recommends
